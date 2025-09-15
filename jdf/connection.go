@@ -20,7 +20,7 @@ type Connection struct {
 	LineCode  int64   // Rozlišení linky
 }
 
-func SpojeFromCSV(input []string) (*Connection, error) {
+func ParseConnection(input []string) (*Connection, error) {
 	if len(input) < 13 {
 		return nil, fmt.Errorf("expected 13 fields, got %d", len(input))
 	}

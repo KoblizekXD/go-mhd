@@ -11,7 +11,7 @@ import (
 type Line struct {
 	LineId        int64      // Číslo linky
 	LineName      string     // Název linky
-	CarrierId     string     // IČ dopravce
+	ProviderId    string     // IČ dopravce
 	LineType      string     // Typ linky
 	VehicleType   string     // Dopravní prostředek
 	ExceptionalTT bool       // Výlukový JŘ
@@ -24,7 +24,7 @@ type Line struct {
 	LicenseTo     *time.Time // Platnost lic. do
 	TTFrom        time.Time  // Platnost JŘ od
 	TTTo          time.Time  // Platnost JŘ do
-	CarrierCode   int64      // Rozlišení dopravce
+	ProviderCode  int64      // Rozlišení dopravce
 	LineCode      int64      // Rozlišení linky
 }
 
@@ -60,7 +60,7 @@ func ParseLine(input []string) (*Line, error) {
 	v := &Line{
 		LineId:        id,
 		LineName:      input[1],
-		CarrierId:     input[2],
+		ProviderId:    input[2],
 		LineType:      input[3],
 		VehicleType:   input[4],
 		ExceptionalTT: input[5] == "1",
@@ -73,7 +73,7 @@ func ParseLine(input []string) (*Line, error) {
 		LicenseTo:     toTimePointer(input[12], "02012006"),
 		TTFrom:        *ttFrom,
 		TTTo:          *ttTo,
-		CarrierCode:   *carrierCode,
+		ProviderCode:  *carrierCode,
 		LineCode:      *lineCode,
 	}
 	return v, nil
@@ -83,7 +83,7 @@ func (v *Line) ToCSV() []string {
 	return []string{
 		fmt.Sprint(v.LineId),
 		v.LineName,
-		v.CarrierId,
+		v.ProviderId,
 		v.LineType,
 		v.VehicleType,
 		boolToBit(v.ExceptionalTT),
@@ -96,7 +96,7 @@ func (v *Line) ToCSV() []string {
 		timeOrEmpty(v.LicenseTo),
 		v.TTFrom.Format("02012006"),
 		v.TTTo.Format("02012006"),
-		fmt.Sprint(v.CarrierCode),
+		fmt.Sprint(v.ProviderCode),
 		fmt.Sprint(v.LineCode),
 	}
 }

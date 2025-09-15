@@ -18,25 +18,24 @@ type Stop struct {
 	Code6      *string // Pev. kód 6
 }
 
-func ParseStop(row []string) (*Stop, error) {
-	if len(row) < 12 {
-		return nil, fmt.Errorf("expected 12 fields, got %d", len(row))
+func ParseStop(input []string) (*Stop, error) {
+	if len(input) < 12 {
+		return nil, fmt.Errorf("expected 12 fields, got %d", len(input))
 	}
-	v := &Stop{
-		StopId:     *toIntPointer(row[0]),
-		City:       row[1],
-		District:   toStringPointer(row[2]),
-		Place:      toStringPointer(row[3]),
-		NearbyCity: toStringPointer(row[4]),
-		Country:    row[5],
-		Code1:      toStringPointer(row[6]),
-		Code2:      toStringPointer(row[7]),
-		Code3:      toStringPointer(row[8]),
-		Code4:      toStringPointer(row[9]),
-		Code5:      toStringPointer(row[10]),
-		Code6:      toStringPointer(row[11]),
-	}
-	return v, nil
+	return &Stop{
+		StopId:     *toIntPointer(input[0]),
+		City:       input[1],
+		District:   toStringPointer(input[2]),
+		Place:      toStringPointer(input[3]),
+		NearbyCity: toStringPointer(input[4]),
+		Country:    input[5],
+		Code1:      toStringPointer(input[6]),
+		Code2:      toStringPointer(input[7]),
+		Code3:      toStringPointer(input[8]),
+		Code4:      toStringPointer(input[9]),
+		Code5:      toStringPointer(input[10]),
+		Code6:      toStringPointer(input[11]),
+	}, nil
 }
 
 func (v *Stop) ToCSV() []string {

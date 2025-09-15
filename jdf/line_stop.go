@@ -15,21 +15,21 @@ type LineStop struct {
 	LineCode   int64   // Rozlišení linky
 }
 
-func ParseLineStop(row []string) (*LineStop, error) {
-	if len(row) < 9 {
-		return nil, fmt.Errorf("expected 9 fields, got %d", len(row))
+func ParseLineStop(input []string) (*LineStop, error) {
+	if len(input) < 9 {
+		return nil, fmt.Errorf("expected 9 fields, got %d", len(input))
 	}
 
 	return &LineStop{
-		LineId:     *toIntPointer(row[0]),
-		TariffId:   *toIntPointer(row[1]),
-		TariffZone: toStringPointer(row[2]),
-		StopID:     *toIntPointer(row[3]),
-		AvgTime:    toStringPointer(row[4]),
-		Code1:      toStringPointer(row[5]),
-		Code2:      toStringPointer(row[6]),
-		Code3:      toStringPointer(row[7]),
-		LineCode:   *toIntPointer(row[8]),
+		LineId:     *toIntPointer(input[0]),
+		TariffId:   *toIntPointer(input[1]),
+		TariffZone: toStringPointer(input[2]),
+		StopID:     *toIntPointer(input[3]),
+		AvgTime:    toStringPointer(input[4]),
+		Code1:      toStringPointer(input[5]),
+		Code2:      toStringPointer(input[6]),
+		Code3:      toStringPointer(input[7]),
+		LineCode:   *toIntPointer(input[8]),
 	}, nil
 }
 

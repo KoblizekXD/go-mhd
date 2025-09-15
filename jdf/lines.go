@@ -7,9 +7,9 @@ import (
 	"time"
 )
 
-// Line
+// Linky
 type Line struct {
-	LineID        int64      // Číslo linky
+	LineId        int64      // Číslo linky
 	LineName      string     // Název linky
 	CarrierId     string     // IČ dopravce
 	LineType      string     // Typ linky
@@ -30,7 +30,7 @@ type Line struct {
 
 func ParseLine(input []string) (*Line, error) {
 	if len(input) < 16 {
-		return nil, fmt.Errorf("expected at least 16 fields, got %d", len(input))
+		return nil, fmt.Errorf("expected 16 fields, got %d", len(input))
 	}
 
 	id, err := strconv.ParseInt(input[0], 10, 64)
@@ -58,7 +58,7 @@ func ParseLine(input []string) (*Line, error) {
 	}
 
 	v := &Line{
-		LineID:        id,
+		LineId:        id,
 		LineName:      input[1],
 		CarrierId:     input[2],
 		LineType:      input[3],
@@ -81,7 +81,7 @@ func ParseLine(input []string) (*Line, error) {
 
 func (v *Line) ToCSV() []string {
 	return []string{
-		fmt.Sprint(v.LineID),
+		fmt.Sprint(v.LineId),
 		v.LineName,
 		v.CarrierId,
 		v.LineType,

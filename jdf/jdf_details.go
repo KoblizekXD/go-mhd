@@ -5,6 +5,7 @@ import (
 	"time"
 )
 
+// VerzeJDF
 type JDFDetails struct {
 	Version      string
 	DUnumber     *int64

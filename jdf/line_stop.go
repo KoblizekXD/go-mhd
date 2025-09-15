@@ -4,8 +4,8 @@ import "fmt"
 
 // Zaslinky
 type LineStop struct {
-	LineID     int64   // Číslo linky
-	TariffID   int64   // Číslo tarifní
+	LineId     int64   // Číslo linky
+	TariffId   int64   // Číslo tarifní
 	TariffZone *string // Tarifní pásmo
 	StopID     int64   // Číslo zastávky
 	AvgTime    *string // Průměrná doba
@@ -21,8 +21,8 @@ func ParseLineStop(row []string) (*LineStop, error) {
 	}
 
 	return &LineStop{
-		LineID:     *toIntPointer(row[0]),
-		TariffID:   *toIntPointer(row[1]),
+		LineId:     *toIntPointer(row[0]),
+		TariffId:   *toIntPointer(row[1]),
 		TariffZone: toStringPointer(row[2]),
 		StopID:     *toIntPointer(row[3]),
 		AvgTime:    toStringPointer(row[4]),
@@ -35,8 +35,8 @@ func ParseLineStop(row []string) (*LineStop, error) {
 
 func (v *LineStop) ToCSV() []string {
 	return []string{
-		fmt.Sprint(v.LineID),
-		fmt.Sprint(v.TariffID),
+		fmt.Sprint(v.LineId),
+		fmt.Sprint(v.TariffId),
 		stringOrEmpty(v.TariffZone),
 		fmt.Sprint(v.StopID),
 		stringOrEmpty(v.AvgTime),

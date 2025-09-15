@@ -2,7 +2,7 @@ package jdf
 
 import "fmt"
 
-// Code
+// Pevnykod
 type Code struct {
 	Code    string  // Číslo pevného kódu
 	Symbol  string  // Označení pevného kódu

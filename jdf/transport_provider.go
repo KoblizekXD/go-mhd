@@ -12,6 +12,7 @@ const (
 	NaturalPerson CompanyType = 2
 )
 
+// Dopravci
 type TransportProvider struct {
 	Id                string
 	TaxId             *string

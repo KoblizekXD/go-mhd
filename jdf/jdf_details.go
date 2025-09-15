@@ -1,7 +1,7 @@
 package jdf
 
 import (
-	"errors"
+	"fmt"
 	"time"
 )
 
@@ -16,17 +16,27 @@ type JDFDetails struct {
 
 func ParseJDFDetails(input []string) (*JDFDetails, error) {
 	if len(input) < 6 {
-		return nil, errors.New("input has less columns than there are required")
+		return nil, fmt.Errorf("expected 6 fields, got %d", len(input))
 	}
-
-	dunum := toIntPointer(input[1])
-	region := toStringPointer(input[2])
-	batch := toStringPointer(input[3])
 	creationDate, err := time.Parse("02012006", input[4])
 	if err != nil {
 		return nil, err
 	}
-	name := toStringPointer(input[5])
+	return &JDFDetails{Version: input[0],
+		DUnumber:     toIntPointer(input[1]),
+		Region:       toStringPointer(input[2]),
+		BatchId:      toStringPointer(input[3]),
+		CreationDate: creationDate,
+		Name:         toStringPointer(input[5])}, nil
+}
 
-	return &JDFDetails{input[0], dunum, region, batch, creationDate, name}, nil
+func (v *JDFDetails) ToCSV() []string {
+	return []string{
+		v.Version,
+		intOrEmpty(v.DUnumber),
+		stringOrEmpty(v.Region),
+		stringOrEmpty(v.BatchId),
+		v.CreationDate.Format("02012006"),
+		stringOrEmpty(v.Name),
+	}
 }

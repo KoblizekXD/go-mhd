@@ -1,7 +1,7 @@
 package jdf
 
 import (
-	"errors"
+	"fmt"
 	"strconv"
 )
 
@@ -30,7 +30,7 @@ type TransportProvider struct {
 
 func ParseTransportProvider(input []string) (*TransportProvider, error) {
 	if len(input) < 13 {
-		return nil, errors.New("input has less columns than there are required")
+		return nil, fmt.Errorf("expected 13 fields, got %d", len(input))
 	}
 
 	company, err := strconv.Atoi(input[3])
@@ -56,4 +56,22 @@ func ParseTransportProvider(input []string) (*TransportProvider, error) {
 		Web:               toStringPointer(input[11]),
 		Differentiation:   diff,
 	}, nil
+}
+
+func (v *TransportProvider) ToCSV() []string {
+	return []string{
+		v.Id,
+		stringOrEmpty(v.TaxId),
+		v.Name,
+		fmt.Sprint(int64(v.Type)),
+		stringOrEmpty(v.NaturalPersonName),
+		v.Address,
+		v.Phone,
+		stringOrEmpty(v.ControllerPhone),
+		stringOrEmpty(v.InformationsPhone),
+		stringOrEmpty(v.Fax),
+		stringOrEmpty(v.Email),
+		stringOrEmpty(v.Web),
+		fmt.Sprint(v.Differentiation),
+	}
 }
